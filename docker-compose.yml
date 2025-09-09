@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  reverse_proxy:
+    build: /home/tahar001/docker_exercices/reverse_proxy
+    ports:
+      - 80:80
+    volumes:
+      - ./reverse_proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - site01        
+      - site02
+
+  site01:
+    expose:
+      - 80  
+    build: /home/tahar001/docker_exercices/site01
+    volumes:
+      - ./site01/index.html:/var/www/html/index.html
+
+  site02:
+    expose:
+      - 80
+    build: /home/tahar001/docker_exercices/site02 
+    volumes:
+      - ./site02/index.html:/var/www/html/index.html
